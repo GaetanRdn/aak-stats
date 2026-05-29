@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AAK × kettle-boost — Impact en chiffres</title>
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"
+      integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+      :root {
+        --bg: #0a0a0b;
+        --bg-elevated: #131316;
+        --bg-card: #18181c;
+        --border: #26262d;
+        --text: #ededf0;
+        --text-dim: #8e8e96;
+        --text-muted: #5a5a63;
+        --accent: #ff6b35;
+        --accent-soft: #ff6b3522;
+        --accent-strong: #ff8555;
+        --green: #4ade80;
+        --blue: #60a5fa;
+        --purple: #a78bfa;
+        --yellow: #fbbf24;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family:
+          'Inter',
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* HERO */
+      .hero {
+        padding: 80px 0 60px;
+        text-align: center;
+        position: relative;
+      }
+      .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+        z-index: -1;
+        pointer-events: none;
+      }
+      .eyebrow {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 16px;
+      }
+      h1 {
+        font-size: clamp(40px, 6vw, 72px);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+        margin-bottom: 16px;
+        background: linear-gradient(180deg, #fff 0%, #aaa 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .hero-sub {
+        font-size: 20px;
+        color: var(--text-dim);
+        max-width: 640px;
+        margin: 0 auto 48px;
+      }
+      .hero-sub strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      /* HERO METRICS */
+      .hero-metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .metric {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px 20px;
+        text-align: left;
+        position: relative;
+        overflow: hidden;
+        transition: border-color 0.2s;
+      }
+      .metric:hover {
+        border-color: var(--accent);
+      }
+      .metric-value {
+        font-size: clamp(36px, 4vw, 52px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        margin-bottom: 8px;
+        color: var(--accent);
+      }
+      .metric-label {
+        font-size: 13px;
+        color: var(--text-dim);
+        line-height: 1.4;
+      }
+      .metric.green .metric-value {
+        color: var(--green);
+      }
+      .metric.blue .metric-value {
+        color: var(--blue);
+      }
+      .metric.purple .metric-value {
+        color: var(--purple);
+      }
+
+      /* SECTIONS */
+      section {
+        padding: 60px 0;
+      }
+      .section-head {
+        margin-bottom: 40px;
+      }
+      .section-eyebrow {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 8px;
+      }
+      .section-title {
+        font-size: clamp(28px, 3.5vw, 40px);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 8px;
+      }
+      .section-sub {
+        font-size: 16px;
+        color: var(--text-dim);
+        max-width: 600px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+
+      .card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px;
+      }
+      .card-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 24px;
+      }
+      .card-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .card-subtitle {
+        font-size: 12px;
+        color: var(--text-dim);
+      }
+      .card-badge {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      .chart-wrap {
+        position: relative;
+        height: 240px;
+      }
+      .chart-wrap.tall {
+        height: 320px;
+      }
+
+      /* AGENTS */
+      .agents {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+      .agent {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px;
+        position: relative;
+        transition: transform 0.2s;
+      }
+      .agent:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+      }
+      .agent-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 18px;
+        margin-bottom: 16px;
+      }
+      .agent-name {
+        font-weight: 600;
+        font-size: 15px;
+        margin-bottom: 6px;
+        font-family: 'JetBrains Mono', monospace;
+      }
+      .agent-role {
+        font-size: 13px;
+        color: var(--text-dim);
+        line-height: 1.5;
+      }
+
+      /* COVERAGE GAUGES */
+      .gauges {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .gauge {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px;
+        text-align: center;
+      }
+      .gauge-wrap {
+        position: relative;
+        height: 160px;
+        margin-bottom: 16px;
+      }
+      .gauge-center {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -30%);
+        text-align: center;
+      }
+      .gauge-value {
+        font-size: 36px;
+        font-weight: 800;
+        line-height: 1;
+        color: var(--text);
+      }
+      .gauge-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .gauge-sub {
+        font-size: 12px;
+        color: var(--text-dim);
+      }
+
+      /* PUNCHLINE */
+      .punchline {
+        background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-card) 100%);
+        border: 1px solid var(--accent);
+        border-radius: 24px;
+        padding: 56px 48px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .punchline::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, var(--accent-soft) 0%, transparent 50%);
+        pointer-events: none;
+      }
+      .punchline-text {
+        position: relative;
+        font-size: clamp(22px, 3vw, 32px);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.3;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .punchline-text .hl {
+        color: var(--accent);
+      }
+      .punchline-foot {
+        position: relative;
+        margin-top: 24px;
+        font-size: 14px;
+        color: var(--text-dim);
+      }
+
+      footer {
+        padding: 40px 0;
+        border-top: 1px solid var(--border);
+        text-align: center;
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-top: 80px;
+      }
+      footer code {
+        color: var(--text-dim);
+        background: var(--bg-card);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 12px;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 900px) {
+        .hero-metrics,
+        .grid-2,
+        .grid-3,
+        .grid-4,
+        .gauges,
+        .agents {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 600px) {
+        .hero-metrics,
+        .grid-2,
+        .grid-3,
+        .grid-4,
+        .gauges,
+        .agents {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding: 60px 0 40px;
+        }
+        section {
+          padding: 40px 0;
+        }
+        .punchline {
+          padding: 40px 24px;
+        }
+      }
+
+      /* Subtle reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- HERO -->
+      <header class="hero">
+        <div class="eyebrow">AAK × kettle-boost</div>
+        <h1>15 jours. 1 dev.<br />4 agents IA.</h1>
+        <p class="hero-sub">
+          Une PWA livrée en production, <strong>1 683 tests</strong> automatisés,
+          <strong>0 ligne</strong> de code mort, et toute décision tracée par écrit.
+        </p>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <div class="metric-value">167</div>
+            <div class="metric-label">Pull requests mergées<br /><span style="color: var(--text-muted)">~11 par jour</span></div>
+          </div>
+          <div class="metric green">
+            <div class="metric-value">1 683</div>
+            <div class="metric-label">Tests automatisés<br /><span style="color: var(--text-muted)">tous verts en 12 s</span></div>
+          </div>
+          <div class="metric blue">
+            <div class="metric-value">95 %</div>
+            <div class="metric-label">Coverage applicatif<br /><span style="color: var(--text-muted)">96 % des fonctions exercées</span></div>
+          </div>
+          <div class="metric purple">
+            <div class="metric-value">120</div>
+            <div class="metric-label">Specs livrées<br /><span style="color: var(--text-muted)">90 % avec rétro</span></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- LES 4 AGENTS -->
+      <section>
+        <div class="section-head reveal">
+          <div class="section-eyebrow">La méthode</div>
+          <h2 class="section-title">4 agents IA, 1 pipeline par PR</h2>
+          <p class="section-sub">
+            Chaque pull request traverse les 4 agents AAK avant la revue humaine. Aucun raccourci.
+          </p>
+        </div>
+        <div class="agents reveal">
+          <div class="agent">
+            <div class="agent-icon">①</div>
+            <div class="agent-name">architect</div>
+            <div class="agent-role">Rédige le plan technique de la feature. Décisions structurantes documentées en ADR au format MADR.</div>
+          </div>
+          <div class="agent">
+            <div class="agent-icon">②</div>
+            <div class="agent-name">qa</div>
+            <div class="agent-role">Écrit les tests Vitest <strong>avant</strong> le code. Confirme qu'ils échouent (RED) avant de rendre la main.</div>
+          </div>
+          <div class="agent">
+            <div class="agent-icon">③</div>
+            <div class="agent-name">angular-expert</div>
+            <div class="agent-role">Écrit le code Angular 20+ (signals, standalone, control flow) qui fait passer les tests au vert.</div>
+          </div>
+          <div class="agent">
+            <div class="agent-icon">④</div>
+            <div class="agent-name">code-reviewer</div>
+            <div class="agent-role">Review finale avant merge. APPROVED / REJECTED. Boucle jusqu'au feu vert.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VÉLOCITÉ -->
+      <section>
+        <div class="section-head reveal">
+          <div class="section-eyebrow">Vélocité</div>
+          <h2 class="section-title">916 commits en 15 jours</h2>
+          <p class="section-sub">
+            La cadence d'une équipe sur le code, portée par 1 seul dev humain.
+          </p>
+        </div>
+        <div class="grid-2 reveal">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Commits par jour</div>
+                <div class="card-subtitle">moyenne ~61/jour, pic à 197 le 17 mai</div>
+              </div>
+              <div class="card-badge">15 j</div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chartTimeline"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Composition des commits</div>
+                <div class="card-subtitle">par type conventional commit</div>
+              </div>
+              <div class="card-badge">916 total</div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chartCommitTypes"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUALITÉ -->
+      <section>
+        <div class="section-head reveal">
+          <div class="section-eyebrow">Qualité</div>
+          <h2 class="section-title">95 % de coverage applicatif</h2>
+          <p class="section-sub">
+            Toute ligne de code est née d'un test rouge. Le ratio tests/code de prod = 2,7×.
+          </p>
+        </div>
+        <div class="gauges reveal">
+          <div class="gauge">
+            <div class="gauge-wrap">
+              <canvas id="gauge1"></canvas>
+              <div class="gauge-center">
+                <div class="gauge-value">95<span style="font-size:20px">%</span></div>
+              </div>
+            </div>
+            <div class="gauge-label">Statements</div>
+            <div class="gauge-sub">3 658 / 3 838 lignes exercées</div>
+          </div>
+          <div class="gauge">
+            <div class="gauge-wrap">
+              <canvas id="gauge2"></canvas>
+              <div class="gauge-center">
+                <div class="gauge-value">96<span style="font-size:20px">%</span></div>
+              </div>
+            </div>
+            <div class="gauge-label">Functions</div>
+            <div class="gauge-sub">207 / 215 fonctions exercées</div>
+          </div>
+          <div class="gauge">
+            <div class="gauge-wrap">
+              <canvas id="gauge3"></canvas>
+              <div class="gauge-center">
+                <div class="gauge-value">89<span style="font-size:20px">%</span></div>
+              </div>
+            </div>
+            <div class="gauge-label">Branches</div>
+            <div class="gauge-sub">788 / 884 branches exercées</div>
+          </div>
+        </div>
+
+        <div class="grid-2 reveal" style="margin-top: 24px">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Code de prod vs tests</div>
+                <div class="card-subtitle">lignes écrites — ratio 2,7×</div>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chartCodeVsTests"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Code mort détecté par Knip</div>
+                <div class="card-subtitle">après spec 098 (purge complète)</div>
+              </div>
+              <div class="card-badge" style="background:#4ade8022;color:var(--green)">0 résiduel</div>
+            </div>
+            <div style="padding-top: 16px; font-size: 14px; line-height: 1.7; color: var(--text-dim)">
+              <p style="margin-bottom: 12px"><strong style="color:var(--text)">Fichiers morts :</strong> 0</p>
+              <p style="margin-bottom: 12px"><strong style="color:var(--text)">Exports orphelins :</strong> 0</p>
+              <p style="margin-bottom: 12px"><strong style="color:var(--text)">Types orphelins :</strong> 0</p>
+              <p style="margin-bottom: 0"><strong style="color:var(--text)">Deps inutilisées :</strong> 0</p>
+              <p style="margin-top: 16px; color: var(--text-muted); font-size: 12px">Reste seulement les faux positifs Knip légitimes (constantes énumératives référencées par inférence).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRAÇABILITÉ -->
+      <section>
+        <div class="section-head reveal">
+          <div class="section-eyebrow">Traçabilité</div>
+          <h2 class="section-title">120 décisions, toutes écrites</h2>
+          <p class="section-sub">
+            Chaque feature, bug, ou décision technique a sa spec narrative. 60 ADRs pour les choix structurants.
+          </p>
+        </div>
+        <div class="grid-2 reveal">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Composition des specs</div>
+                <div class="card-subtitle">95 produit + 25 méthodologie</div>
+              </div>
+              <div class="card-badge">120</div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chartSpecs"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Rétro par spec</div>
+                <div class="card-subtitle">apprentissages capturés après livraison</div>
+              </div>
+              <div class="card-badge" style="background:#4ade8022;color:var(--green)">90 %</div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chartRetros"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-4 reveal" style="margin-top: 24px">
+          <div class="metric">
+            <div class="metric-value" style="font-size:42px">60</div>
+            <div class="metric-label">ADRs<br /><span style="color: var(--text-muted)">décisions au format MADR</span></div>
+          </div>
+          <div class="metric green">
+            <div class="metric-value" style="font-size:42px">108</div>
+            <div class="metric-label">Rétros écrites<br /><span style="color: var(--text-muted)">sur 120 specs</span></div>
+          </div>
+          <div class="metric blue">
+            <div class="metric-value" style="font-size:42px">135</div>
+            <div class="metric-label">Fichiers de tests<br /><span style="color: var(--text-muted)">25 194 lignes</span></div>
+          </div>
+          <div class="metric purple">
+            <div class="metric-value" style="font-size:42px">12 s</div>
+            <div class="metric-label">Suite de tests<br /><span style="color: var(--text-muted)">1 683 tests, tous verts</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PUNCHLINE -->
+      <section>
+        <div class="punchline reveal">
+          <p class="punchline-text">
+            1 dev humain + <span class="hl">4 agents AAK</span><br />
+            = la vélocité d'une équipe de 4,<br />
+            avec la <span class="hl">trace écrite</span> d'une équipe de 10.
+          </p>
+          <p class="punchline-foot">
+            kettle-boost — PWA en production sur Cloudflare Pages — 13 → 28 mai 2026
+          </p>
+        </div>
+      </section>
+
+      <footer>
+        Toutes les données extraites de <code>git log</code>, <code>vitest --coverage</code> et <code>knip</code> sur le repo <code>kettle-boost</code> · snapshot 2026-05-29
+      </footer>
+    </div>
+
+    <script>
+      // ----------------------------- Chart.js defaults
+      Chart.defaults.color = '#8e8e96';
+      Chart.defaults.borderColor = '#26262d';
+      Chart.defaults.font.family =
+        'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      Chart.defaults.plugins.legend.labels.usePointStyle = true;
+      Chart.defaults.plugins.legend.labels.padding = 16;
+      Chart.defaults.plugins.legend.position = 'bottom';
+
+      const ACCENT = '#ff6b35';
+      const GREEN = '#4ade80';
+      const BLUE = '#60a5fa';
+      const PURPLE = '#a78bfa';
+      const YELLOW = '#fbbf24';
+
+      // ----------------------------- TIMELINE (commits/jour)
+      const days = [
+        '13/05', '14/05', '15/05', '16/05', '17/05', '18/05', '19/05',
+        '20/05', '21/05', '22/05', '23/05', '24/05', '25/05', '26/05',
+        '27/05', '28/05', '29/05'
+      ];
+      const commitsByDay = [58, 68, 106, 95, 197, 83, 102, 19, 80, 9, 56, 9, 2, 8, 20, 2, 2];
+
+      new Chart(document.getElementById('chartTimeline'), {
+        type: 'line',
+        data: {
+          labels: days,
+          datasets: [{
+            data: commitsByDay,
+            borderColor: ACCENT,
+            backgroundColor: (ctx) => {
+              const c = ctx.chart.ctx;
+              const g = c.createLinearGradient(0, 0, 0, 240);
+              g.addColorStop(0, 'rgba(255,107,53,0.4)');
+              g.addColorStop(1, 'rgba(255,107,53,0)');
+              return g;
+            },
+            fill: true,
+            tension: 0.35,
+            pointRadius: 0,
+            pointHoverRadius: 6,
+            pointHoverBackgroundColor: ACCENT,
+            borderWidth: 2.5,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, grid: { color: '#1a1a20' }, ticks: { font: { size: 11 } } },
+            x: { grid: { display: false }, ticks: { font: { size: 11 }, maxRotation: 0 } },
+          },
+        },
+      });
+
+      // ----------------------------- COMMIT TYPES (bar horizontal)
+      new Chart(document.getElementById('chartCommitTypes'), {
+        type: 'bar',
+        data: {
+          labels: ['docs', 'feat', 'test', 'chore', 'fix', 'refactor', 'autres'],
+          datasets: [{
+            data: [433, 109, 76, 70, 40, 22, 9],
+            backgroundColor: [
+              PURPLE, ACCENT, GREEN, '#26262d', YELLOW, BLUE, '#5a5a63'
+            ],
+            borderWidth: 0,
+            borderRadius: 6,
+          }],
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { color: '#1a1a20' }, ticks: { font: { size: 11 } } },
+            y: { grid: { display: false }, ticks: { font: { size: 12, weight: 600 } } },
+          },
+        },
+      });
+
+      // ----------------------------- GAUGES (doughnut semi)
+      function gauge(canvasId, value, color) {
+        new Chart(document.getElementById(canvasId), {
+          type: 'doughnut',
+          data: {
+            datasets: [{
+              data: [value, 100 - value],
+              backgroundColor: [color, '#26262d'],
+              borderWidth: 0,
+              circumference: 180,
+              rotation: 270,
+            }],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '75%',
+            plugins: {
+              legend: { display: false },
+              tooltip: { enabled: false },
+            },
+          },
+        });
+      }
+      gauge('gauge1', 95, ACCENT);
+      gauge('gauge2', 96, GREEN);
+      gauge('gauge3', 89, BLUE);
+
+      // ----------------------------- CODE vs TESTS (bar vertical)
+      new Chart(document.getElementById('chartCodeVsTests'), {
+        type: 'bar',
+        data: {
+          labels: ['Code de prod', 'Tests'],
+          datasets: [{
+            data: [9331, 25194],
+            backgroundColor: [ACCENT, GREEN],
+            borderWidth: 0,
+            borderRadius: 8,
+            barThickness: 80,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.parsed.y.toLocaleString('fr-FR')} lignes`,
+              },
+            },
+          },
+          scales: {
+            y: { beginAtZero: true, grid: { color: '#1a1a20' }, ticks: { font: { size: 11 } } },
+            x: { grid: { display: false }, ticks: { font: { size: 13, weight: 600 } } },
+          },
+        },
+      });
+
+      // ----------------------------- SPECS DOUGHNUT
+      new Chart(document.getElementById('chartSpecs'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Features / fixes produit', 'Méthodologie (meta)'],
+          datasets: [{
+            data: [95, 25],
+            backgroundColor: [ACCENT, PURPLE],
+            borderWidth: 0,
+            hoverOffset: 8,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '65%',
+          plugins: {
+            legend: { position: 'bottom', labels: { font: { size: 12 } } },
+          },
+        },
+      });
+
+      // ----------------------------- RÉTROS (doughnut)
+      new Chart(document.getElementById('chartRetros'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Spec avec rétro écrite', 'Sans rétro (specs triviales)'],
+          datasets: [{
+            data: [108, 12],
+            backgroundColor: [GREEN, '#26262d'],
+            borderWidth: 0,
+            hoverOffset: 8,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '65%',
+          plugins: {
+            legend: { position: 'bottom', labels: { font: { size: 12 } } },
+          },
+        },
+      });
+
+      // ----------------------------- REVEAL au scroll
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+          });
+        },
+        { threshold: 0.15 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
