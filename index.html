@@ -645,6 +645,65 @@
         </div>
       </section>
 
+      <!-- 2 MOIS PLUS TARD -->
+      <section>
+        <div class="section-head reveal">
+          <div class="section-eyebrow">2 mois plus tard</div>
+          <h2 class="section-title">La méthode ne s'essouffle pas</h2>
+          <p class="section-sub">
+            Le sprint de 15 jours n'était pas un feu de paille. Deux mois après, même pipeline, même discipline — et chaque compteur a grandi. Snapshot du 26/07/2026.
+          </p>
+        </div>
+        <div class="grid-4 reveal">
+          <div class="metric green">
+            <div class="metric-value" style="font-size:42px">3 433</div>
+            <div class="metric-label">Tests automatisés<br /><span style="color: var(--text-muted)">1 683 → 3 433 · tous verts</span></div>
+          </div>
+          <div class="metric purple">
+            <div class="metric-value" style="font-size:42px">183</div>
+            <div class="metric-label">Specs livrées<br /><span style="color: var(--text-muted)">120 → 183 · 95 % avec rétro</span></div>
+          </div>
+          <div class="metric">
+            <div class="metric-value" style="font-size:42px">66</div>
+            <div class="metric-label">ADRs tracés<br /><span style="color: var(--text-muted)">60 → 66 · format MADR</span></div>
+          </div>
+          <div class="metric blue">
+            <div class="metric-value" style="font-size:42px">96 %</div>
+            <div class="metric-label">Coverage du code exercé<br /><span style="color: var(--text-muted)">stmts 96 · funcs 97 · branches 91</span></div>
+          </div>
+        </div>
+        <div class="grid-2 reveal" style="margin-top: 24px">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Ce qui a bougé depuis mai</div>
+                <div class="card-subtitle">mêmes 4 agents, deux mois de plus</div>
+              </div>
+              <div class="card-badge" style="background:#4ade8022;color:var(--green)">+ tout</div>
+            </div>
+            <div style="padding-top: 16px; font-size: 14px; line-height: 1.9; color: var(--text-dim)">
+              <p><strong style="color:var(--text)">Tests :</strong> 1 683 → 3 433 <span style="color:var(--green)">(×2,0)</span></p>
+              <p><strong style="color:var(--text)">Specs livrées :</strong> 120 → 183 <span style="color:var(--green)">(+63)</span></p>
+              <p><strong style="color:var(--text)">Rétros écrites :</strong> 108 → 174 <span style="color:var(--green)">(90 % → 95 %)</span></p>
+              <p><strong style="color:var(--text)">ADRs :</strong> 60 → 66 <span style="color:var(--green)">(+6)</span></p>
+              <p><strong style="color:var(--text)">Fichiers de test :</strong> 135 → 196 · ratio tests/code de prod 2,7× → 3,0×</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">La discipline, pas la vitesse</div>
+                <div class="card-subtitle">pourquoi ces chiffres tiennent</div>
+              </div>
+            </div>
+            <div style="padding-top: 16px; font-size: 14px; line-height: 1.7; color: var(--text-dim)">
+              <p style="margin-bottom: 12px">Chaque PR passe toujours par les 4 agents avant la revue humaine. Aucune spec ne reste sans rétro écrite. Aucun test n'est ajouté après le code.</p>
+              <p style="margin-bottom: 0; color: var(--text-muted); font-size: 12px">Coverage mesurée sur le code exercé par la suite (<code>vitest --coverage</code>). Snapshot 26/07/2026.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- PUNCHLINE -->
       <section>
         <div class="punchline reveal">
@@ -660,7 +719,7 @@
       </section>
 
       <footer>
-        Toutes les données extraites de <code>git log</code>, <code>vitest --coverage</code> et <code>knip</code> sur le repo <code>kettle-boost</code> · snapshot 2026-05-29
+        Toutes les données extraites de <code>git log</code>, <code>vitest --coverage</code> et <code>knip</code> sur le repo <code>kettle-boost</code> · snapshot lancement 2026-05-29, actualisé 2026-07-26
       </footer>
     </div>
 
